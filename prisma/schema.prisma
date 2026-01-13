@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model match_details {
+  id          String    @id @db.Uuid
+  match_id    String    @db.Uuid
+  quarter     Decimal?  @db.Decimal
+  guest_pos1  String?   @db.Uuid
+  guest_pos2  String?   @db.Uuid
+  guest_pos3  String?   @db.Uuid
+  guest_pos4  String?
+  guest_pos5  String?
+  guest_pos6  String?
+  guest_pos7  String?
+  guest_pos8  String?
+  home_pos1   String?   @db.Uuid
+  home_pos2   String?   @db.Uuid
+  home_pos3   String?   @db.Uuid
+  home_pos4   String?
+  home_pos5   String?
+  home_pos6   String?
+  home_pos7   String?
+  home_pos8   String?
+  guest_score Decimal?  @db.Decimal
+  home_score  Decimal?  @db.Decimal
+  changed_at  DateTime? @db.Timestamp(6)
+  changed_by  String?   @db.Uuid
+  guest_legs1 Decimal?  @db.Decimal
+  guest_legs2 Decimal?  @db.Decimal
+  guest_legs3 Decimal?  @db.Decimal
+  guest_legs4 Decimal?  @db.Decimal
+  home_legs1  Decimal?  @db.Decimal
+  home_legs2  Decimal?  @db.Decimal
+  home_legs3  Decimal?  @db.Decimal
+  home_legs4  Decimal?  @db.Decimal
+}
+
+model match_overtimes {
+  id          String    @id @db.Uuid
+  created_at  DateTime? @default(now()) @db.Timestamptz(6)
+  match_id    String?   @db.Uuid
+  guest_pos1  String?   @db.Uuid
+  guest_pos2  String?   @db.Uuid
+  guest_pos3  String?   @db.Uuid
+  guest_pos4  String?
+  guest_pos5  String?
+  guest_pos6  String?
+  home_pos1   String?   @db.Uuid
+  home_pos2   String?   @db.Uuid
+  home_pos3   String?   @db.Uuid
+  home_pos4   String?
+  home_pos5   String?
+  home_pos6   String?
+  guest_leg1  Decimal?  @db.Decimal
+  guest_leg2  Decimal?  @db.Decimal
+  guest_leg3  Decimal?  @db.Decimal
+  home_leg1   Decimal?  @db.Decimal
+  home_leg2   Decimal?  @db.Decimal
+  home_leg3   Decimal?  @db.Decimal
+  guest_score Decimal?  @db.Decimal
+  home_score  Decimal?  @db.Decimal
+}
+
+model matches {
+  id                String    @id @db.Uuid
+  guest_team        String    @db.Uuid
+  guest_captain     String    @db.Uuid
+  home_team         String    @db.Uuid
+  home_captain      String    @db.Uuid
+  match_location    String
+  match_date        DateTime  @db.Timestamptz(6)
+  created_at        DateTime  @db.Timestamptz(6)
+  created_by        String    @db.Uuid
+  status            String
+  status_changed_at DateTime? @db.Timestamptz(6)
+  status_changed_by String?   @db.Uuid
+  season            String?   @db.Uuid
+}
+
+model players {
+  id           String    @id @db.Uuid
+  name         String
+  user_id      String    @db.Uuid
+  archived_at  DateTime? @db.Timestamptz(6)
+  player_order Int
+}
+
+model roles {
+  id   Int    @id @default(autoincrement())
+  role String
+}
+
+model seasons {
+  id         String   @id @db.Uuid
+  name       String
+  created_at DateTime @db.Timestamptz(6)
+  created_by String   @db.Uuid
+  is_active  Boolean
+}
+
+model users {
+  id          String    @id @db.Uuid
+  team_name   String?
+  username    String?
+  user_email  String
+  password    String?
+  role_id     Int?
+  archived_at DateTime? @db.Timestamptz(6)
+}
